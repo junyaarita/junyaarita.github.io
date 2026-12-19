@@ -1,334 +1,371 @@
-<!DOCTYPE HTML>
-<!--
-	Read Only by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-	<title>Junya Arita</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="assets/css/main.css" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Junya Arita</title>
+	<meta name="description"
+		content="Junya Arita — Ph.D. student at the Department of Astronomy, the University of Tokyo. Research on high-redshift quasars, supermassive black holes, and galaxy formation." />
+	<meta name="color-scheme" content="light dark" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+		rel="stylesheet" />
+	<link rel="stylesheet" href="assets/css/style.css" />
 	<script>
 		window.MathJax = {
 			tex: {
 				inlineMath: [['$', '$'], ['\\(', '\\)']],
-				tags: 'ams' // AMS番号付け
+				tags: 'ams'
 			},
 			chtml: {
 				matchFontHeight: false
-			},
-			displayAlign: 'left',
-			displayIndent: '2em'
+			}
 		};
 	</script>
-
 	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+	<script defer src="assets/js/main.js"></script>
 </head>
 
-<body class="is-preload">
+<body>
 
-	<!-- Header -->
-	<section id="header">
-		<header>
-			<span class="image avatar"><img src="images/arita.jpg" alt="Junya Arita" /></span>
-			<h1 id="logo"><a href="#">Junya Arita</a></h1>
-			<p>
-				I am a Ph.D. student at Department of Astronomy, the University of Tokyo.
-			</p>
-		</header>
-		<nav id="nav">
-			<ul>
-				<li><a href="#about" class="active">About</a></li>
-				<li><a href="#research">Research</a></li>
-				<li><a href="#cv">CV</a></li>
-				<li><a href="#publication">Publication</a></li>
-				<li><a href="#contact">Contact</a></li>
-			</ul>
-		</nav>
+	<!-- Navigation -->
+	<header class="site-nav" id="top">
+		<div class="nav-inner">
+			<a class="brand" href="#top">Junya Arita</a>
+			<button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+				<span></span><span></span><span></span>
+			</button>
+			<nav id="nav-links">
+				<ul>
+					<li><a href="#about">About</a></li>
+					<li><a href="research.html">Research</a></li>
+					<li><a href="#cv">CV</a></li>
+					<li><a href="#publications">Publications</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Hero -->
+	<section class="hero">
+		<div class="hero-inner">
+			<img class="avatar" src="images/avatar.jpg" alt="Portrait of Junya Arita" width="240" height="240" />
+			<div class="hero-text">
+				<p class="eyebrow">Observational Astronomer</p>
+				<h1>Junya Arita</h1>
+				<p class="affil">Ph.D. Student, Department of Astronomy<br>The University of Tokyo</p>
+				<ul class="hero-links">
+					<li><a href="#contact">Contact</a></li>
+					<li><a href="https://orcid.org/0009-0007-0864-7094">ORCiD</a></li>
+					<li><a href="https://scixplorer.org/public-libraries/7LAvMXpLTx-UwVyQfAUshw">SciX</a></li>
+				</ul>
+			</div>
+		</div>
 	</section>
 
-	<!-- Wrapper -->
-	<div id="wrapper">
+	<main>
 
-		<!-- Main -->
-		<div id="main">
-
-			<!-- About -->
-			<section id="about">
-				<div class="image main" data-position="center">
-					<img src="images/armirsoy.jpg" alt="Armirsoy Image" />
-				</div>
-				<div class="container">
-					<header class="major">
-						<h2>Welcome to Junya Arita's Website</h2>
-						<p>
-							Observational Astronomer (Ph.D. student) at the University of Tokyo
-						</p>
-					</header>
-					<p>
-						I am a Ph.D. student at the University of Tokyo.
-						My research interests are the galaxy formation, super massive black holes, and the coevolution
-						of galaxies and black holes.
-						Especially, I study high-$z$ ($z\gtrsim6$) quasars with large telescopes (e.g., Subaru, JWST)
-						and archival data.
-					</p>
-				</div>
-			</section>
-
-			<!-- Research -->
-			<section id="research">
-				<div class="container">
-					<h3>Research</h3>
-					<p>
-						I am involved in &quot;Subaru High-$z$ Exploration of Low-Luminosity Quasars&quot; (SHELLQs).
-						SHELLQs have discovered many low-luminosity quasars using Hyper Suprime-Cam Subaru Strategic
-						Program (<a href="https://hsc.mtk.nao.ac.jp/ssp/">HSC-SSP</a>) data and identified them
-						spectroscopically. Please visit <a
-							href="https://cosmos.phys.sci.ehime-u.ac.jp/~yk.matsuoka/shellqs.html">SHELLQs
-							website</a>, which summarizes the SHELLQs papers and data.
-					</p>
-					<p>
-						My research focuses on the large-scale environments of the low-luminosity quasars.
-						Understanding where quasars are formed at high-$z$ will give us a hint about the origin of the
-						coevolution.
-						Currently, I am investigating the low-luminosity quasar environment by detecting the sorrounding
-						galaxies with Subaru and JWST.
-						Please check our <a
-							href="https://www.stsci.edu/jwst/science-execution/program-information?id=7519">JWST
-							program</a> (Go cycle 4, ID: 7519, PI: Junya Arita).
-					</p>
-			</section>
-		</div>
-
-
-		<!-- CV -->
-		<section id="cv">
+		<!-- About -->
+		<section id="about" class="section">
 			<div class="container">
-				<h2>Curriculum Vitae</h2>
-				<p>My full CV is <a href="path/to/cv">here</a> (TBA).</p>
-				<h3>Education</h3>
-				<ul>
-					<li>
-						2024 Apr. - Present<br>
-						Ph.D. Course at the University of Tokyo, Department of Astronomy, Graduate School of
-						Science<br>
-						Supervisor: Prof. Nobunari Kashikawa
-					</li>
-					<li>
-						2022 Apr. - 2024 Mar.<br>
-						M.S. at the University of Tokyo, Department of Astronomy, Graduate School of Science<br>
-						Supervisor: Prof. Nobunari Kashikawa<br>
-						(Master's Thesis: The Dark Matter Halo Mass of Quasars at $z\sim6$)
-					</li>
-					<li>
-						2018 Apr. - 2022 Mar.<br>
-						B.S. at the University of Tokyo, Department of Astronomy, School of Science
-					</li>
-				</ul>
-				<h3>Grants</h3>
-				<ul>
-					<li>
-						2024 Apr. - Present<br>
-						JSPS research fellow (DC1)
-					</li>
-					<li>
-						2022 Oct. - 2024 Mar.<br>
-						International Graduate Program for Excellence in Earth-Space Science (IGPEES) Research
-						Assistant
-					</li>
-				</ul>
-				<h3>Academic Services</h3>
-				<ul>
-					<li>
-						Referee: ApJ
-					</li>
-				</ul>
-
+				<h2 class="section-title">About</h2>
+				<div class="about-grid">
+					<div>
+						<p class="lead">
+							I am a Ph.D. student at the University of Tokyo.
+							My research interests are galaxy formation, supermassive black holes, and the
+							coevolution of galaxies and black holes.
+						</p>
+						<p>
+							In particular, I study high-$z$ ($z\gtrsim6$) quasars with large telescopes
+							(e.g., Subaru, JWST) and archival data.
+						</p>
+					</div>
+					<ul class="tags" aria-label="Research interests">
+						<li>High-$z$ quasars</li>
+						<li>Supermassive black holes</li>
+						<li>Galaxy formation</li>
+						<li>Galaxy&ndash;BH coevolution</li>
+						<li>Clustering &amp; environments</li>
+						<li>Subaru / JWST</li>
+					</ul>
+				</div>
 			</div>
 		</section>
 
-		<!-- Publication -->
-		<section id="publication">
+		<!-- CV -->
+		<section id="cv" class="section alt">
 			<div class="container">
-				<h2>Publication</h2>
-				<h3>First-Authored Papers</h3>
-				ADS list is <a href="https://ui.adsabs.harvard.edu/public-libraries/7LAvMXpLTx-UwVyQfAUshw">here</a>.
-				<ol>
+				<h2 class="section-title">Curriculum Vitae</h2>
+				<p class="muted">Full CV: TBA</p>
+				<div class="cv-grid">
+					<div>
+						<h3>Education</h3>
+						<ol class="timeline">
+							<li>
+								<span class="when">2024 Apr. &ndash; Present</span>
+								<strong>Ph.D. Course</strong>, Department of Astronomy, Graduate School of Science,
+								the University of Tokyo
+								<span class="note">Supervisor: Prof. Nobunari Kashikawa</span>
+							</li>
+							<li>
+								<span class="when">2022 Apr. &ndash; 2024 Mar.</span>
+								<strong>M.S.</strong>, Department of Astronomy, Graduate School of Science,
+								the University of Tokyo
+								<span class="note">Supervisor: Prof. Nobunari Kashikawa</span>
+								<span class="note">Master&rsquo;s Thesis: The Dark Matter Halo Mass of Quasars at
+									$z\sim6$</span>
+							</li>
+							<li>
+								<span class="when">2018 Apr. &ndash; 2022 Mar.</span>
+								<strong>B.S.</strong>, Department of Astronomy, School of Science,
+								the University of Tokyo
+							</li>
+						</ol>
+					</div>
+					<div>
+						<h3>Grants &amp; Fellowships</h3>
+						<ol class="timeline">
+							<li>
+								<span class="when">2024 Apr. &ndash; Present</span>
+								JSPS Research Fellow (DC1)
+							</li>
+							<li>
+								<span class="when">2022 Oct. &ndash; 2024 Mar.</span>
+								International Graduate Program for Excellence in Earth-Space Science (IGPEES)
+								Research Assistant
+							</li>
+						</ol>
+						<h3>Academic Services</h3>
+						<ul class="plain">
+							<li>Referee: ApJ</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Publications -->
+		<section id="publications" class="section">
+			<div class="container">
+				<h2 class="section-title">Publications</h2>
+
+				<div class="pub-head">
+					<h3>First-Authored Papers</h3>
+					<a class="pill" href="https://scixplorer.org/public-libraries/7LAvMXpLTx-UwVyQfAUshw">SciX list</a>
+				</div>
+				<ol class="pubs" reversed>
 					<li>
-						Arita, J., Kashikawa, N., Onoue, M. et al. (2025), &quot;The nature of low-luminosity AGNs
-						discovered by JWST based on clustering analysis: progenitors
-						of low-$z$ quasars?&quot;, <a
-							href="https://academic.oup.com/mnras/article/536/4/3677/7925861">MNRAS, 536,
-							3677</a>
+						<span class="authors"><span class="me">Arita, J.</span>, Kashikawa, N., Matsuoka, Y., et al.</span>
+						<span class="year">2026</span>
+						<span class="title">Subaru High-$z$ Exploration of Low-Luminosity Quasars (SHELLQs) &ndash; XXV. Large-scale environments of low-luminosity quasars at $z\sim6$ traced by Ly$\alpha$ emitters</span>
+						<a class="venue" href="https://doi.org/10.1093/mnras/stag784">MNRAS, 549, stag784</a>
 					</li>
 					<li>
-						Arita, J., Kashikawa, N., Matsuoka, Y. et al. (2023), &quot;Subaru High-$z$ Exploration of
-						Low-luminosity Quasars (SHELLQs). XVIII. The Dark Matter Halo Mass of Quasars at
-						$z\sim6$&quot;,
-						<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ace43a">ApJ, 954, 210</a>
+						<span class="authors"><span class="me">Arita, J.</span>, Kashikawa, N., Onoue, M., et al.</span>
+						<span class="year">2025</span>
+						<span class="title">The nature of low-luminosity AGNs discovered by JWST based on clustering analysis: progenitors of low-$z$ quasars?</span>
+						<a class="venue" href="https://doi.org/10.1093/mnras/stae2765">MNRAS, 536, 3677</a>
+					</li>
+					<li>
+						<span class="authors"><span class="me">Arita, J.</span>, Kashikawa, N., Matsuoka, Y., et al.</span>
+						<span class="year">2023</span>
+						<span class="title">Subaru High-$z$ Exploration of Low-luminosity Quasars (SHELLQs). XVIII. The Dark Matter Halo Mass of Quasars at $z\sim6$</span>
+						<a class="venue" href="https://doi.org/10.3847/1538-4357/ace43a">ApJ, 954, 210</a>
 					</li>
 				</ol>
-				<h3>Contributed Papers</h3>
-				ADS list is <a href="https://ui.adsabs.harvard.edu/public-libraries/7vHzVaPyRVip0IjFHpHMHQ">here</a>.
-				<details>
-					<summary>
-						Peer-reviewed contributed papers are summarized below.
-					</summary>
-					<ol>
+
+				<div class="pub-head">
+					<h3>Contributed Papers</h3>
+					<a class="pill" href="https://scixplorer.org/public-libraries/7vHzVaPyRVip0IjFHpHMHQ">SciX list</a>
+				</div>
+				<details class="pub-details">
+					<summary>Show contributed papers (22)</summary>
+					<ol class="pubs" reversed>
 						<li>
-							Silverman, J., Li, J., Ding, X., &hellip; <span class="underline">Arita, J.</span>
-							(14th), &quot;SHELLQs─JWST Perspective on the Intrinsic Mass Relation between Supermassive
-							Black Holes and Their Host Galaxies at $z > 6$&quot;, <a
-								href="https://iopscience.iop.org/article/10.3847/2041-8213/ae279c">ApJL,
-								995, 67</a>
+							<span class="authors">Takeda, Y., Kashikawa, N., Ito, K., &hellip; <span class="me">Arita, J.</span> (9th), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">Diverse metallicities in protoclusters at $z\sim3.4$ detected by deep learning</span>
+							<a class="venue" href="https://doi.org/10.1093/mnras/stag2110">MNRAS, 553, stag2110</a>
 						</li>
 						<li>
-							Tanaka, T., Akins, H., Harikane, Y., &hellip; <span class="underline">Arita, J.</span>
-							(47th), &quot;Discovery of a Little Red Dot Candidate at $z \gtrsim 10$ in COSMOS-web Based
-							on MIRI-NIRCam Selection&quot;, <a
-								href="https://iopscience.iop.org/article/10.3847/1538-4357/ae145f">ApJ,
-								995, 21</a>
+							<span class="authors">Tanaka, T. S., Akins, H. B., Silverman, J. D., &hellip; <span class="me">Arita, J.</span>, et al.</span>
+							<span class="year">2026</span>
+							<span class="title">EMBER: A Little Red Dot Candidate at $z_{\rm spec} = 10.36$ in the Seed Black Hole Era</span>
+							<a class="venue" href="https://doi.org/10.3847/2041-8213/aebc8d">ApJL, 1012, L27</a>
 						</li>
 						<li>
-							Ding, X., Onoue, M., Silverman, J., &hellip; <span class="underline">Arita, J.</span>
-							(13th), &quot;SHELLQs-JWST Unveils the Host Galaxies of 12 Quasars at $z > 6$&quot;, <a
-								href="https://iopscience.iop.org/article/10.3847/1538-4357/ae045b">ApJ,
-								993, 91</a>
+							<span class="authors">Koretomo, K., Kashikawa, N., Misawa, T., &hellip; <span class="me">Arita, J.</span> (7th), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">H&nbsp;I absorbers as beacons of hidden structure at $z\sim3$: multicomponent, metal-rich absorption system near a protocluster</span>
+							<a class="venue" href="https://doi.org/10.1093/mnras/stag1633">MNRAS, 552, stag1633</a>
 						</li>
 						<li>
-							Matsuoka, Y., Iwasawa, K., Onoue, M., &hellip; <span class="underline">Arita, J.</span>
-							(8th), &quot;Subaru High-z Exploration of Low-luminosity Quasars (SHELLQs). XXIV. 54 New
-							Quasars and Candidate Obscured Quasars at $5.71 \leq z \leq 7.02$&quot;, <a
-								href="https://iopscience.iop.org/article/10.3847/1538-4365/ae0035">ApJS,
-								280, 68</a>
+							<span class="authors">Jiang, D., Jiang, L., Fu, S., &hellip; <span class="me">Arita, J.</span> (8th), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">Large-scale Environmental Dependence of AGN Activity Revealed by JWST Pa$\alpha$ Emitters</span>
+							<a class="venue" href="https://arxiv.org/abs/2610.19320">arXiv:2610.19320</a>
 						</li>
 						<li>
-							Onoue, M., Ding, X., Silverman, J., &hellip; <span class="underline">Arita, J.</span>
-							(12th), &quot;A post-starburst pathway for the formation of massive galaxies and black holes
-							at $z > 6$&quot;, <a href="https://www.nature.com/articles/s41550-025-02628-1">Nature
-								Astronomy,
-								9, 1541</a>
+							<span class="authors">Tanaka, T. S., Silverman, J. D., Shimasaku, K., <span class="me">Arita, J.</span> (4th), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">Hidden in Pixels. I. Discovery of dual &ldquo;little red dots&rdquo; indicates excess clustering on kilo-parsec scales</span>
+							<a class="venue" href="https://doi.org/10.1093/pasj/psag092">PASJ, 78, 1684</a>
 						</li>
 						<li>
-							Shimizu, S., Kashikawa, N., Kikuta, S., &hellip; <span class="underline">Arita, J.</span>
-							(5th),
-							et al. (2025), &quot;Age dependence of $\alpha$ escape fraction of Ly$\alpha$ emitters and
-							their
-							significant role in cosmic reionization &quot;, <a
-								href="https://academic.oup.com/mnras/article/542/4/3125/8239280">MNRAS,
-								542, 3151</a>
+							<span class="authors">Shimizu, S., Kashikawa, N., <span class="me">Arita, J.</span> (3rd), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">Probing Spatial Variations in IGM Transmission: Higher Ly$\alpha$ Visibility in an H$\alpha$-Selected Galaxy Overdensity at $z\simeq6.2$</span>
+							<a class="venue" href="https://arxiv.org/abs/2609.35221">arXiv:2609.35221</a>
 						</li>
 						<li>
-							Matsuoka, Y., Onoue, M., Iwasawa, K., &hellip; <span class="underline">Arita, J.</span>
-							(10th),
-							et al. (2025), &quot;SHELLQs. Bridging the Gap: JWST Unveils Obscured Quasars in the Most
-							Luminous Galaxies at $z>6$&quot;, <a
-								href="https://iopscience.iop.org/article/10.3847/1538-4357/addf4e">ApJ,
-								988, 57</a>
+							<span class="authors">Onoue, M., Silverman, J. D., Matsuoka, Y., &hellip; <span class="me">Arita, J.</span> (7th), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">SHELLQs. Black Hole Mass and Eddington Ratio Distributions of Intermediate-Luminosity Quasars at $6&lt;z&lt;7$</span>
+							<a class="venue" href="https://arxiv.org/abs/2609.09266">arXiv:2609.09266</a>
 						</li>
 						<li>
-							Liang, Y., Ouchi, M., Sun, D., &hellip; <span class="underline">Arita, J.</span>
-							(22nd),
-							et al. (2025), &quot;Cosmic Himalayas: The Highest Quasar Density Peak Identified in a
-							10,000 deg$^2$ Sky with Spatial Discrepancies between Galaxies, Quasars, and IGM H I
-							&quot;, <a href="https://iopscience.iop.org/article/10.3847/1538-4357/adc1bb">ApJ,
-								986, 60</a>
+							<span class="authors">Matsuoka, Y., Decarli, R., Farina, E. P., &hellip; <span class="me">Arita, J.</span>, et al.</span>
+							<span class="year">2026</span>
+							<span class="title">Aether-SHELLQs: JWST Integral-field Spectroscopy of Candidate Obscured Quasars at $z\sim6$</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4357/ae8158">ApJ, 1006, 172</a>
 						</li>
 						<li>
-							Hoshi, H., Ishimoto, R., Kashikawa, N., &hellip; <span class="underline">Arita, J.</span>
-							(6th),
-							et al. (2025), &quot;Subaru High-$z$ Exploration of Low-Luminosity Quasars (SHELLQs) -
-							XXIII.
-							The powering mechanisms of the Ly$\alpha$ haloes around high-$z$ quasars probed by slit
-							spectroscopy&quot;, <a
-								href="https://academic.oup.com/mnras/article/539/3/2039/8113292">MNRAS,
-								539, 2039</a>
+							<span class="authors">Shimizu, S., Kashikawa, N., Emori, R., <span class="me">Arita, J.</span> (4th), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">Subaru meets JWST: A Direct Measurement of Ly$\alpha$ Escape Fraction at $z\simeq6.2$ with Dual Narrow-Band Imaging</span>
+							<a class="venue" href="https://arxiv.org/abs/2607.08264">arXiv:2607.08264</a>
 						</li>
 						<li>
-							Yoshioka, T., Kashikawa, N., Takeda, Y., &hellip; <span class="underline">Arita, J.</span>
-							(7th),
-							et al. (2025), &quot;Predicting Ly$\alpha$ emission from distant galaxies with neural
-							network
-							architecture&quot;, <a
-								href="https://academic.oup.com/mnras/article/536/4/3386/7929866">MNRAS,
-								536, 3386</a>
+							<span class="authors">Phillips, C. L., Strauss, M. A., Onoue, M., &hellip; <span class="me">Arita, J.</span> (8th), et al.</span>
+							<span class="year">2026</span>
+							<span class="title">SHELLQs-JWST: Revealing the Spectra of Extended Emission in 12 $z &gt; 6$ Quasar Host Galaxies Using the JWST NIRSpec Fixed Slit</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4357/ae606d">ApJ, 1003, 47</a>
 						</li>
 						<li>
-							Takeda, Y., Kashikawa, N., Ito, K., &hellip; <span class="underline">Arita, J.</span>
-							(10th), et
-							al. (2024), &quot;Mining for Protoclusters at $z\sim4$ from Photometric Data Sets with Deep
-							Learning&quot;, <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad8a67">ApJ,
-								977,
-								81</a>
+							<span class="authors">Silverman, J. D., Li, J., Ding, X., &hellip; <span class="me">Arita, J.</span> (14th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">SHELLQs&ndash;JWST Perspective on the Intrinsic Mass Relation between Supermassive Black Holes and Their Host Galaxies at $z &gt; 6$</span>
+							<a class="venue" href="https://doi.org/10.3847/2041-8213/ae279c">ApJL, 995, L67</a>
 						</li>
 						<li>
-							Matsuoka, Y., Izumi, T., Onoue, M., &hellip; <span class="underline">Arita, J.</span>(9th),
-							et
-							al. (2024), &quot;Discovery of Merging Twin Quasars at $z = 6.05$&quot;, <a
-								href="https://iopscience.iop.org/article/10.3847/2041-8213/ad35c7">ApJL, 965, 4</a>
+							<span class="authors">Tanaka, T. S., Akins, H. B., Harikane, Y., &hellip; <span class="me">Arita, J.</span> (47th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">Discovery of a Little Red Dot Candidate at $z \gtrsim 10$ in COSMOS-web Based on MIRI-NIRCam Selection</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4357/ae145f">ApJ, 995, 21</a>
+						</li>
+						<li>
+							<span class="authors">Ding, X., Onoue, M., Silverman, J. D., &hellip; <span class="me">Arita, J.</span> (13th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">SHELLQs-JWST Unveils the Host Galaxies of 12 Quasars at $z &gt; 6$</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4357/ae045b">ApJ, 993, 91</a>
+						</li>
+						<li>
+							<span class="authors">Matsuoka, Y., Iwasawa, K., Onoue, M., &hellip; <span class="me">Arita, J.</span> (8th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">Subaru High-$z$ Exploration of Low-luminosity Quasars (SHELLQs). XXIV. 54 New Quasars and Candidate Obscured Quasars at $5.71 \leq z \leq 7.02$</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4365/ae0035">ApJS, 280, 68</a>
+						</li>
+						<li>
+							<span class="authors">Onoue, M., Ding, X., Silverman, J. D., &hellip; <span class="me">Arita, J.</span> (12th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">A post-starburst pathway for the formation of massive galaxies and black holes at $z &gt; 6$</span>
+							<a class="venue" href="https://doi.org/10.1038/s41550-025-02628-1">Nature Astronomy, 9, 1541</a>
+						</li>
+						<li>
+							<span class="authors">Shimizu, S., Kashikawa, N., Kikuta, S., &hellip; <span class="me">Arita, J.</span> (5th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">Age dependence of Ly$\alpha$ escape fraction of Ly$\alpha$ emitters and their significant role in cosmic reionization</span>
+							<a class="venue" href="https://doi.org/10.1093/mnras/staf1377">MNRAS, 542, 3125</a>
+						</li>
+						<li>
+							<span class="authors">Matsuoka, Y., Onoue, M., Iwasawa, K., &hellip; <span class="me">Arita, J.</span> (10th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">SHELLQs. Bridging the Gap: JWST Unveils Obscured Quasars in the Most Luminous Galaxies at $z &gt; 6$</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4357/addf4e">ApJ, 988, 57</a>
+						</li>
+						<li>
+							<span class="authors">Liang, Y., Ouchi, M., Sun, D., &hellip; <span class="me">Arita, J.</span> (22nd), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">Cosmic Himalayas: The Highest Quasar Density Peak Identified in a 10,000 deg$^2$ Sky with Spatial Discrepancies between Galaxies, Quasars, and IGM H&nbsp;I</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4357/adc1bb">ApJ, 986, 60</a>
+						</li>
+						<li>
+							<span class="authors">Hoshi, H., Ishimoto, R., Kashikawa, N., &hellip; <span class="me">Arita, J.</span> (6th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">Subaru High-$z$ Exploration of Low-Luminosity Quasars (SHELLQs) &ndash; XXIII. The powering mechanisms of the Ly$\alpha$ haloes around high-$z$ quasars probed by slit spectroscopy</span>
+							<a class="venue" href="https://doi.org/10.1093/mnras/staf599">MNRAS, 539, 2039</a>
+						</li>
+						<li>
+							<span class="authors">Yoshioka, T., Kashikawa, N., Takeda, Y., &hellip; <span class="me">Arita, J.</span> (7th), et al.</span>
+							<span class="year">2025</span>
+							<span class="title">Predicting Ly$\alpha$ emission from distant galaxies with neural network architecture</span>
+							<a class="venue" href="https://doi.org/10.1093/mnras/stae2796">MNRAS, 536, 3386</a>
+						</li>
+						<li>
+							<span class="authors">Takeda, Y., Kashikawa, N., Ito, K., &hellip; <span class="me">Arita, J.</span> (10th), et al.</span>
+							<span class="year">2024</span>
+							<span class="title">Mining for Protoclusters at $z\sim4$ from Photometric Data Sets with Deep Learning</span>
+							<a class="venue" href="https://doi.org/10.3847/1538-4357/ad8a67">ApJ, 977, 81</a>
+						</li>
+						<li>
+							<span class="authors">Matsuoka, Y., Izumi, T., Onoue, M., &hellip; <span class="me">Arita, J.</span> (9th), et al.</span>
+							<span class="year">2024</span>
+							<span class="title">Discovery of Merging Twin Quasars at $z = 6.05$</span>
+							<a class="venue" href="https://doi.org/10.3847/2041-8213/ad35c7">ApJL, 965, L4</a>
 						</li>
 					</ol>
 				</details>
 
-				<h3>Press Release</h3>
-				<ol>
+				<div class="pub-head">
+					<h3>Press Release</h3>
+				</div>
+				<ul class="pubs press">
 					<li>
-						&quot;Dark matter halos measured around ancient quasars&quot; (<a
-							href="https://www.u-tokyo.ac.jp/focus/en/press/z0508_00310.html">link</a>), a press
-						release
-						of Arita, Kashikawa, Matsuoka et al. (2023) published in ApJ, 2023, Sep.
+						<span class="title">Dark matter halos measured around ancient quasars</span>
+						<span class="authors">Press release of Arita, Kashikawa, Matsuoka et al. (2023), ApJ</span>
+						<span class="year">2023 Sep.</span>
+						<a class="venue" href="https://www.u-tokyo.ac.jp/focus/en/press/z0508_00310.html">The
+							University of Tokyo</a>
 					</li>
-				</ol>
+				</ul>
 			</div>
 		</section>
 
 		<!-- Contact -->
-		<section id="contact">
+		<section id="contact" class="section alt">
 			<div class="container">
-				<h2>Contact</h2>
-				<h3>Address</h3>
-				<span>Room 1121, Faculty of Science Bldg., 7-3-1, Hongo, Bunkyo, Tokyo, Japan</span>
-				<h3>Email</h3>
-				<span>jarita[at]astron.s.u-tokyo.ac.jp</span>
-				<h3>ORCiD</h3>
-				<span><a href="https://orcid.org/0009-0007-0864-7094">0009-0007-0864-7094</a></span>
-			</div>
-			<div class="container">
-				<div class="iframeWrapper">
-					<iframe
-						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1788.6573245287789!2d139.76232356519827!3d35.713722549853756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188c2fc33dd137%3A0xef984c2eff28848e!2z55CG5a2m6YOoMeWPt-mkqA!5e0!3m2!1sja!2sjp!4v1746870425999!5m2!1sja!2sjp"
-						width="800" height="600" style="border:0;" allowfullscreen="True" loading="lazy"
-						referrerpolicy="no-referrer-when-downgrade"></iframe>
+				<h2 class="section-title">Contact</h2>
+				<div class="contact-grid">
+					<dl class="contact-list">
+						<dt>Email</dt>
+						<dd>jarita<span class="at">[at]</span>astron.s.u-tokyo.ac.jp</dd>
+						<dt>Address</dt>
+						<dd>Room 1121, Faculty of Science Bldg. 1,<br>7-3-1 Hongo, Bunkyo-ku, Tokyo, Japan</dd>
+						<dt>ORCiD</dt>
+						<dd><a href="https://orcid.org/0009-0007-0864-7094">0009-0007-0864-7094</a></dd>
+					</dl>
+					<div class="map">
+						<iframe title="Map: Faculty of Science Bldg. 1, the University of Tokyo"
+							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1788.6573245287789!2d139.76232356519827!3d35.713722549853756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188c2fc33dd137%3A0xef984c2eff28848e!2z55CG5a2m6YOoMeWPt-mkqA!5e0!3m2!1sja!2sjp!4v1746870425999!5m2!1sja!2sjp"
+							allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+					</div>
 				</div>
 			</div>
 		</section>
 
+	</main>
 
-	</div>
-
-	<!-- Footer -->
-	<section id="footer">
+	<footer class="site-footer">
 		<div class="container">
-			<ul class="copyright">
-				<li>&copy; Junya Arita. All rights reserved.</li>
-				<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-				<li>Last update: 2026/02/06</li>
-			</ul>
+			<p>&copy; Junya Arita</p>
+			<p>Last update: 2026/12/19</p>
 		</div>
-	</section>
-
-
-	<!-- Scripts -->
-	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/jquery.scrollex.min.js"></script>
-	<script src="assets/js/jquery.scrolly.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
-	<script src="assets/js/util.js"></script>
-	<script src="assets/js/main.js"></script>
+	</footer>
 
 </body>
 
