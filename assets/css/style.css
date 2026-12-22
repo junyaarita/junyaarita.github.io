@@ -20,6 +20,7 @@
 
 	--maxw: 1040px;
 	--nav-h: 60px;
+	--page-nav-h: 48px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -46,7 +47,7 @@
 
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: calc(var(--nav-h) + 12px);
+	scroll-padding-top: calc(var(--nav-h) + var(--page-nav-h) + 12px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,7 +116,6 @@ p {
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	height: var(--nav-h);
 	background: var(--nav-bg);
 	backdrop-filter: saturate(160%) blur(10px);
 	-webkit-backdrop-filter: saturate(160%) blur(10px);
@@ -124,12 +124,11 @@ p {
 
 .nav-inner {
 	max-width: var(--maxw);
-	height: 100%;
+	height: var(--nav-h);
 	margin: 0 auto;
 	padding: 0 24px;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
 }
 
 .brand {
@@ -143,94 +142,143 @@ p {
 	text-decoration: none;
 }
 
-#nav-links ul {
-	display: flex;
-	gap: 4px;
-	list-style: none;
-	margin: 0;
-	padding: 0;
+/* Page switch buttons */
+
+.page-nav {
+	height: var(--page-nav-h);
+	border-top: 1px solid var(--line);
 }
 
-#nav-links a {
+.page-tabs {
+	max-width: var(--maxw);
+	height: 100%;
+	margin: 0 auto;
+	padding: 0 24px;
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	list-style: none;
+}
+
+.page-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+/* Full row height, so the pointer can move from the button into the menu. */
+.page-tabs > li {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+}
+
+.page-tab {
+	display: flex;
+	align-items: center;
+	height: 32px;
+	border-radius: 999px;
+	color: var(--ink);
+	font-size: 0.92rem;
+	font-weight: 500;
+	transition: background 0.15s;
+}
+
+.page-tab:hover,
+.open > .page-tab {
+	background: var(--accent-soft);
+}
+
+.page-tab.current {
+	background: var(--accent);
+	color: var(--bg);
+}
+
+.page-tab a {
+	padding: 0 16px;
+	color: inherit;
+	line-height: 32px;
+}
+
+.page-tab a:hover {
+	text-decoration: none;
+}
+
+.menu-toggle {
+	width: 34px;
+	height: 32px;
+	margin-left: -12px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	background: none;
+	border: 0;
+	border-radius: 999px;
+	color: inherit;
+	cursor: pointer;
+}
+
+.menu-toggle::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	margin-top: -4px;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+/* Drop-down menu. Positioned against .site-nav (left is set in main.js) so that
+   the sideways-scrolling button row does not clip it. */
+
+.page-menu {
+	position: absolute;
+	top: 100%;
+	min-width: 180px;
+	margin: 0;
+	padding: 6px;
+	visibility: hidden;
+	opacity: 0;
+	list-style: none;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 0 0 10px 10px;
+	box-shadow: var(--shadow);
+	transition: opacity 0.12s, visibility 0.12s;
+}
+
+.open > .page-menu {
+	visibility: visible;
+	opacity: 1;
+}
+
+.page-menu a {
 	display: block;
-	padding: 6px 12px;
+	padding: 8px 12px;
 	border-radius: 6px;
-	color: var(--muted);
+	color: var(--ink);
 	font-size: 0.92rem;
 	font-weight: 500;
 }
 
-#nav-links a:hover {
-	color: var(--ink);
+.page-menu a:hover {
 	background: var(--accent-soft);
 	text-decoration: none;
 }
 
-#nav-links a.active {
+.page-menu a.active {
 	color: var(--accent);
 }
 
-.nav-toggle {
-	display: none;
-	width: 40px;
-	height: 40px;
-	padding: 10px 8px;
-	background: none;
-	border: 0;
-	cursor: pointer;
-	flex-direction: column;
-	justify-content: space-between;
+.page-nav a:focus-visible,
+.menu-toggle:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+	border-radius: 999px;
 }
 
-.nav-toggle span {
-	display: block;
-	height: 2px;
-	background: var(--ink);
-	border-radius: 2px;
-	transition: transform 0.2s, opacity 0.2s;
-}
-
-@media (max-width: 720px) {
-	.nav-toggle {
-		display: flex;
-	}
-
-	#nav-links {
-		position: absolute;
-		top: var(--nav-h);
-		left: 0;
-		right: 0;
-		background: var(--bg);
-		border-bottom: 1px solid var(--line);
-		box-shadow: var(--shadow);
-		display: none;
-	}
-
-	#nav-links.open {
-		display: block;
-	}
-
-	#nav-links ul {
-		flex-direction: column;
-		padding: 8px 16px 16px;
-	}
-
-	#nav-links a {
-		padding: 10px 12px;
-		font-size: 1rem;
-	}
-
-	.nav-toggle[aria-expanded="true"] span:nth-child(1) {
-		transform: translateY(8px) rotate(45deg);
-	}
-
-	.nav-toggle[aria-expanded="true"] span:nth-child(2) {
-		opacity: 0;
-	}
-
-	.nav-toggle[aria-expanded="true"] span:nth-child(3) {
-		transform: translateY(-8px) rotate(-45deg);
-	}
+.page-tab.current :focus-visible {
+	outline-color: var(--bg);
+	outline-offset: -4px;
 }
 
 /* ---------- Hero ---------- */

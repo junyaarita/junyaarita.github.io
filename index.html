@@ -26,28 +26,18 @@
 		};
 	</script>
 	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+	<script defer src="assets/js/pages.js"></script>
 	<script defer src="assets/js/main.js"></script>
 </head>
 
 <body>
 
-	<!-- Navigation -->
-	<header class="site-nav" id="top">
+	<!-- Navigation (page buttons and menus come from assets/js/pages.js) -->
+	<header class="site-nav">
 		<div class="nav-inner">
 			<a class="brand" href="#top">Junya Arita</a>
-			<button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-				<span></span><span></span><span></span>
-			</button>
-			<nav id="nav-links">
-				<ul>
-					<li><a href="#about">About</a></li>
-					<li><a href="research.html">Research</a></li>
-					<li><a href="#cv">CV</a></li>
-					<li><a href="#publications">Publications</a></li>
-					<li><a href="#contact">Contact</a></li>
-				</ul>
-			</nav>
 		</div>
+		<nav class="page-nav" id="page-nav" aria-label="Pages"></nav>
 	</header>
 
 	<!-- Hero -->
