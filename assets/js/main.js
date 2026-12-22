@@ -18,20 +18,32 @@
 	list.className = 'page-tabs';
 	nav.appendChild(list);
 
-	window.SITE_PAGES.forEach(({ label, href, sections }) => {
+	window.SITE_PAGES.forEach(({ label, href, sections = [], pages = [] }) => {
 		const isCurrent = pageName(href) === current;
+		const isParent = pages.some((page) => pageName(page.href) === current);
 		const item = document.createElement('li');
 		const tab = document.createElement('span');
 		tab.className = 'page-tab';
 		const link = createLink(label, isCurrent ? '#top' : href);
-		if (isCurrent) {
-			tab.classList.add('current');
-			link.setAttribute('aria-current', 'page');
-		}
+		if (isCurrent || isParent) tab.classList.add('current');
+		if (isCurrent) link.setAttribute('aria-current', 'page');
 		tab.appendChild(link);
 		item.appendChild(tab);
 		list.appendChild(item);
-		if (sections) addMenu(item, tab, label, isCurrent ? '' : href, sections, isCurrent);
+		const sectionLinks = sections.map((section) =>
+			createLink(section.label, `${isCurrent ? '' : href}#${section.id}`)
+		);
+		const pageLinks = pages.map((page) => {
+			const subLink = createLink(page.label, page.href);
+			if (pageName(page.href) === current) {
+				subLink.classList.add('active');
+				subLink.setAttribute('aria-current', 'page');
+			}
+			return subLink;
+		});
+		const links = [...sectionLinks, ...pageLinks];
+		if (links.length) addMenu(item, tab, label, links);
+		if (isCurrent && sectionLinks.length) highlightSections(sectionLinks);
 	});
 
 	// With many pages the row scrolls sideways; keep the current button in view.
@@ -42,22 +54,20 @@
 		list.scrollLeft = box.left - row.left - (row.width - box.width) / 2;
 	}
 
-	function addMenu(item, tab, label, base, sections, isCurrent) {
+	function addMenu(item, tab, label, links) {
 		const toggle = document.createElement('button');
 		toggle.type = 'button';
 		toggle.className = 'menu-toggle';
-		toggle.setAttribute('aria-label', `${label} sections`);
+		toggle.setAttribute('aria-label', `${label} menu`);
 		toggle.setAttribute('aria-expanded', 'false');
 		tab.appendChild(toggle);
 
 		const menu = document.createElement('ul');
 		menu.className = 'page-menu';
-		const links = sections.map((section) => {
-			const link = createLink(section.label, `${base}#${section.id}`);
+		links.forEach((link) => {
 			const entry = document.createElement('li');
 			entry.appendChild(link);
 			menu.appendChild(entry);
-			return link;
 		});
 		item.appendChild(menu);
 
@@ -96,8 +106,6 @@
 		window.addEventListener('resize', () => {
 			if (item.classList.contains('open')) setOpen(true); // realign with the button
 		});
-
-		if (isCurrent) highlightSections(links);
 	}
 
 	// Mark the section being read in the menu of the current page.

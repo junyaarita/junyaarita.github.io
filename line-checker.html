@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Emission-Line Checker | Junya Arita</title>
+	<meta name="description" content="Which imaging filters and instruments cover an emission line at a given redshift? Uses published filter transmission curves." />
+	<meta name="color-scheme" content="light dark" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+		rel="stylesheet" />
+	<link rel="stylesheet" href="assets/css/style.css" />
+	<link rel="stylesheet" href="assets/css/line-checker.css" />
+	<script defer src="assets/js/pages.js"></script>
+	<script defer src="assets/js/main.js"></script>
+	<script defer src="assets/js/filter-curves.js"></script>
+	<script defer src="assets/js/sed-templates.js"></script>
+	<script defer src="assets/js/line-checker.js"></script>
+</head>
+
+<body class="tool-page">
+
+	<!-- Navigation (page buttons and menus come from assets/js/pages.js) -->
+	<header class="site-nav">
+		<div class="nav-inner">
+			<a class="brand" href="index.html">Junya Arita</a>
+		</div>
+		<nav class="page-nav" id="page-nav" aria-label="Pages"></nav>
+	</header>
+
+	<main class="lc">
+		<div class="lc-intro">
+			<h1>Emission-Line Checker</h1>
+			<p>Pick a redshift and emission lines to see where the lines land and which imaging filters and instruments
+				cover them. Filter curves and spectra come from published data and templates.</p>
+			<p class="lc-ai"><span class="ai-badge">AI-generated</span> This tool was generated with AI. It was originally
+				created with Muse and later revised with Claude. Check the official documentation before relying on it for
+				a proposal.</p>
+		</div>
+
+		<div class="lc-layout">
+			<div class="lc-main">
+				<div class="lc-pinned">
+					<div class="z-bar">
+						<label for="zInput">z</label>
+						<input id="zInput" type="number" min="0" max="30" step="0.1" aria-label="Redshift" />
+						<div class="z-slider">
+							<input id="zRange" type="range" min="0" max="15" step="0.01" aria-label="Redshift slider, 0 to 15" />
+							<div class="z-ticks" aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span></div>
+						</div>
+					</div>
+					<svg id="filterChart" viewBox="0 0 760 340" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="30"
+						aria-label="Redshift. Chart of filter transmission curves, spectra and observed line wavelengths; drag or use the arrow keys to change the redshift"></svg>
+				</div>
+				<p class="lc-hint">Drag the chart to change z (or use the ← → keys). Ctrl/⌘ + scroll zooms.</p>
+
+				<div class="range-bar">
+					<label for="rangeMin">Range</label>
+					<input id="rangeMin" type="number" min="0.05" max="30" step="any" aria-label="Shortest wavelength shown, in microns" />
+					<span aria-hidden="true">–</span>
+					<input id="rangeMax" type="number" min="0.05" max="30" step="any" aria-label="Longest wavelength shown, in microns" />
+					<span>µm</span>
+					<div class="chips" id="rangeButtons">
+						<button type="button" data-fit>Fit to lines</button>
+						<button type="button" data-range="0.35,1.1">0.35–1.1</button>
+						<button type="button" data-range="0.3,5.5">0.3–5.5</button>
+						<button type="button" data-range="0.3,30">0.3–30</button>
+					</div>
+					<div class="range-slider" id="rangeSlider">
+						<div class="range-bar-fill" id="rangeBar" title="Drag to shift the range"></div>
+						<input id="rangeSliderMin" type="range" min="0" max="1" step="0.001" aria-label="Shortest wavelength shown" />
+						<input id="rangeSliderMax" type="range" min="0" max="1" step="0.001" aria-label="Longest wavelength shown" />
+						<div class="range-ticks" id="rangeTicks" aria-hidden="true"></div>
+					</div>
+				</div>
+
+				<div class="results-head">
+					<h2>Results</h2>
+					<button type="button" id="copyLink">Copy link to this setup</button>
+				</div>
+				<div id="results"></div>
+			</div>
+
+			<div class="lc-controls">
+				<section>
+					<h2 id="linesLabel">Emission lines</h2>
+					<div class="chips small" id="linePresets"></div>
+					<div class="chips colored" id="lineChips" role="group" aria-labelledby="linesLabel"></div>
+				</section>
+				<section>
+					<h2 id="filtersLabel">Filters</h2>
+					<div class="chips colored" id="groupChips" role="group" aria-labelledby="filtersLabel"></div>
+				</section>
+				<section>
+					<h2 id="sedLabel">Spectra</h2>
+					<div class="chips colored" id="sedChips" role="group" aria-labelledby="sedLabel"></div>
+					<div class="chips small" id="sedOptions">
+						<button type="button" data-mode="nufnu">νF<sub>ν</sub></button>
+						<button type="button" data-mode="fnu">F<sub>ν</sub></button>
+						<button type="button" data-toggle="igm">IGM absorption</button>
+					</div>
+				</section>
+			</div>
+		</div>
+
+		<section class="lc-notes">
+			<h2>Notes and data sources</h2>
+			<ul>
+				<li><b>Filter curves</b> are published tables, each divided by its own peak, so heights cannot be compared
+					between filters. What a table includes differs by instrument:
+					<div id="curveKinds"></div></li>
+				<li><b>Percentages</b> in the results are the transmission at the line relative to the filter&rsquo;s peak;
+					filters below 10% are not listed. The z range is where the line stays above half of the peak.</li>
+				<li><b>Rest wavelengths</b> are vacuum values. Doublets use one mean wavelength (N&nbsp;V, Si&nbsp;IV,
+					C&nbsp;IV, Mg&nbsp;II, [O&nbsp;II]).</li>
+				<li><b>Instrument coverage</b> compares the line with the nominal wavelength range only. Atmospheric
+					absorption, gratings and detector gaps are not considered.</li>
+				<li><b>Spectra</b> are published templates, smoothed to R&nbsp;=&nbsp;300 and scaled to the same flux at
+					rest-frame 0.55&nbsp;µm, so their brightness cannot be compared. Each is one object or one average, and real
+					sources vary widely. Emission lines appear only where the template has them: the Brown et al. (2014)
+					galaxies are models outside the optical and mid-infrared, without ultraviolet or near-infrared lines.
+					<div id="sedSources"></div></li>
+				<li><b>IGM absorption</b> is the mean model of Inoue et al. (2014). Damping wings and ionized bubbles are not
+					included.</li>
+			</ul>
+			<p>Sources:
+				<a href="https://svo2.cab.inta-csic.es/theory/fps/">SVO Filter Profile Service</a>
+				(<a href="https://scixplorer.org/abs/2012ivoa.rept.1015R">Rodrigo et al. 2012</a>;
+				<a href="https://scixplorer.org/abs/2020sea..confE.182R">Rodrigo &amp; Solano 2020</a>;
+				<a href="https://scixplorer.org/abs/2024A%26A...689A..93R">Rodrigo et al. 2024</a>);
+				HSC broad bands from <a href="https://hsc-release.mtk.nao.ac.jp/doc/index.php/survey__pdr3/">HSC-SSP PDR3</a>
+				(<a href="https://scixplorer.org/abs/2018PASJ...70...66K">Kawanomoto et al. 2018</a>);
+				HSC narrow and intermediate bands from the
+				<a href="https://www.subarutelescope.org/Observing/Instruments/HSC/sensitivity.html">Subaru Telescope</a>;
+				FORS2 from <a href="https://www.eso.org/sci/facilities/paranal/instruments/fors/inst/Filters/curves.html">ESO</a>.
+				Spectra: <a href="https://doi.org/10.17909/t9-5bxk-dh29">Brown et al. 2014</a> and
+				<a href="https://doi.org/10.17909/t9-3dbt-8734">2019</a> (MAST);
+				<a href="https://doi.org/10.1051/0004-6361/201527096">Selsing et al. 2016</a>;
+				<a href="https://arxiv.org/abs/2512.05180">Zhang et al. 2025</a>;
+				<a href="https://github.com/gbrammer/eazy-photoz/tree/master/templates/sfhz">EAZY</a> templates;
+				IGM: <a href="https://doi.org/10.1093/mnras/stu936">Inoue et al. 2014</a>.
+				This page has made use of the SVO Filter Profile Service &ldquo;Carlos Rodrigo&rdquo;, funded by
+				MCIN/AEI/10.13039/501100011033/ through grant PID2023-146210NB-I00.</p>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p>&copy; Junya Arita</p>
+			<p>Last update: 2026/12/22</p>
+		</div>
+	</footer>
+
+</body>
+
+</html>

@@ -233,6 +233,7 @@ p {
 .page-menu {
 	position: absolute;
 	top: 100%;
+	left: 0;
 	min-width: 180px;
 	margin: 0;
 	padding: 6px;
@@ -465,6 +466,60 @@ p {
 	letter-spacing: 0.08em;
 	color: var(--muted);
 	margin-bottom: 0.25rem;
+}
+
+/* Tools (misc.html) */
+
+.tool-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+	gap: 20px;
+}
+
+.tool-card {
+	display: block;
+	height: 100%;
+	padding: 20px 24px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	box-shadow: var(--shadow);
+	color: var(--ink);
+}
+
+.tool-card:hover {
+	border-color: var(--accent);
+	text-decoration: none;
+}
+
+.tool-name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin-bottom: 6px;
+	font-family: var(--serif);
+	font-size: 1.2rem;
+	font-weight: 600;
+}
+
+.tool-text {
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+.ai-badge {
+	padding: 1px 9px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	color: var(--me);
+	font-family: var(--sans);
+	font-size: 0.76rem;
+	font-weight: 600;
+	white-space: nowrap;
 }
 
 /* CV */

@@ -1,6 +1,8 @@
 // Pages shown as switch buttons at the top of every page.
 // To add a page: create the .html file (copy research.html) and add one entry here.
-// "sections" is optional: it adds a drop-down menu that jumps to the elements with those ids.
+// Optional drop-down menu:
+//   "sections" jumps to the elements with those ids on that page,
+//   "pages" links to sub-pages (their parent button stays highlighted).
 window.SITE_PAGES = [
 	{
 		label: 'Home',
@@ -13,4 +15,9 @@ window.SITE_PAGES = [
 		],
 	},
 	{ label: 'Research', href: 'research.html' },
+	{
+		label: 'Misc.',
+		href: 'misc.html',
+		pages: [{ label: 'Emission-Line Checker', href: 'line-checker.html' }],
+	},
 ];
